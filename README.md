@@ -1,60 +1,20 @@
-# RRQuilts
+# RRQuilts is now Prunus Quilts
 
-Free, offline-capable quilt design in the browser. No sign-up, no accounts — your projects are
-files on your device (`.rrq`). Installable as an app (PWA) and works without a connection after the
-first visit.
+RRQuilts is now **Prunus Quilts**, at **<https://quilting.prunusdomestic.com/>**, developed in
+[RagingRoosevelt/quilting_prunusdomestic_com](https://github.com/RagingRoosevelt/quilting_prunusdomestic_com).
+Report problems and ideas there.
 
-Live: <https://ragingroosevelt.github.io/RRQuilts/>
+This repository serves the old address, <https://theodorelindsey.io/RRQuilts/>, with the **moving
+build**: the app in a mode that only does one thing. A browser that kept RRQuilts data at the old
+address (drafts, My library and packs, fabric pictures, settings, recent files) is shown what's there
+and can move it to the new address or download it. Any other visit goes straight to the same page at
+the new address, links and their query included (`?open_demo=`, `?open_gist=`, `/libraries?add=`);
+with data still here, a link first asks whether to follow it now or move the data first.
 
-> Early development: the app shell is in place; design features are specified in [`specs/`](specs/)
-> and arrive feature by feature.
+Files saved by RRQuilts (`.rrq`, `.rrqlib` and so on) open in Prunus Quilts as they are.
 
-## Prerequisites
+`docs/` is the build, published by GitHub Pages. It also keeps the file format schemas at
+`/RRQuilts/schemas/` for files and library tools that name them. The source and the history up to
+0.11.1 are in this repository's history and in the new one.
 
-Docker, make, and git. Node is **not** needed on your machine — every build step runs in a pinned
-Node 24 container as your user.
-
-## Commands
-
-| Command               | What it does                                                                                                 |
-| --------------------- | ------------------------------------------------------------------------------------------------------------ |
-| `make`                | List commands                                                                                                |
-| `make dev`            | Dev server at <http://localhost:9000/RRQuilts/> with live reload (`POLL=1` if file changes aren't picked up) |
-| `make test`           | Unit tests                                                                                                   |
-| `make lint`           | ESLint, type check, Prettier check                                                                           |
-| `make format`         | Auto-format with Prettier                                                                                    |
-| `make build`          | Production build into `docs/`                                                                                |
-| `make check`          | lint → test → build                                                                                          |
-| `make serve`          | Serve `docs/` with nginx at <http://localhost:8080/RRQuilts/>                                                |
-| `make clean`          | Remove dependencies, caches, and `docs/`                                                                     |
-| `make commit MSG="…"` | Run `check` (rebuilds `docs/`), then commit everything including `docs/`                                     |
-| `make push`           | Refuse if the tree is dirty or `docs/` is stale, then push the current branch                                |
-
-Always commit and push through `make commit` / `make push` so the pre-steps run.
-
-## Hosting
-
-`docs/` is the built site and is committed (never edit it by hand). GitHub Pages serves it:
-repository **Settings → Pages → Deploy from a branch → `main` / `/docs`**. CI fails if `docs/`
-doesn't match a fresh build.
-
-The site expects to live under `/RRQuilts/`. To host elsewhere (fork, custom domain, root of a
-server), set the base path for both build and serve:
-
-```bash
-make build RRQ_BASE=/
-make serve RRQ_BASE=/
-```
-
-Self-hosting: `docker build --target serve -t rrquilts .` then run it with `-e RRQ_BASE=…` matching
-the build.
-
-## Project docs
-
-- [`.specify/memory/constitution.md`](.specify/memory/constitution.md) — principles and technical rules
-- [`specs/`](specs/) — feature specifications (Spec Kit)
-- [`CLAUDE.md`](CLAUDE.md) — guidance for AI-assisted development
-
-## License
-
-[MIT](LICENSE)
+Rebuilt from the new repository (spec 053): `make moving`, then copy `dist/moving` to `docs/`.
